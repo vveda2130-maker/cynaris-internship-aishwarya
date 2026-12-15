@@ -4,52 +4,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interview Status Tracking</title>
+    <title>Interview Status Tracking System</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-        <h1>Interview Status Tracking</h1>
-        <p>Cynaris Solutions - Week 2 Day 1</p>
-    </header>
+<header>
+    <h1>Interview Status Tracking System</h1>
+    <p>Cynaris Solutions - Week 2 Day 1</p>
+</header>
 
-    <main>
-        <h2>Applicant Details</h2>
+<main>
+    <h2>Applicant Management</h2>
 
-        <div class="applicant-card">
-            <h3>Aishwarya</h3>
-            <p>Position: Full Stack Developer</p>
-            <p>Company: Cynaris Solutions</p>
+    <div class="applicant-card">
+        <h3>Update Applicant Status</h3>
 
-            <label for="status">Interview Status:</label>
+        <label for="applicant">Applicant Name:</label>
+        <select id="applicant">
+            <option value="Aishwarya">Aishwarya</option>
+            <option value="Rahul">Rahul</option>
+            <option value="Priya">Priya</option>
+        </select>
 
-            <select id="status">
-                <option>Screening</option>
-                <option>Technical Round 1</option>
-                <option>Technical Round 2</option>
-                <option>HR Round</option>
-                <option>Offered</option>
-                <option>Rejected</option>
-            </select>
+        <label for="status">Interview Status:</label>
+        <select id="status">
+            <option>Screening</option>
+            <option>Technical Round 1</option>
+            <option>Technical Round 2</option>
+            <option>HR Round</option>
+            <option>Offered</option>
+            <option>Rejected</option>
+        </select>
 
-            <button onclick="changeStatus()">Update Status</button>
+        <button onclick="updateApplicantStatus()">
+            Update Status
+        </button>
 
-            <p id="result">Current Status: Screening</p>
-        </div>
-    </main>
+        <p id="message">Select an applicant and status.</p>
+    </div>
 
-    <script src="javascript-basics.js"></script>
+    <h2>Applicant List</h2>
 
-    <script>
-        function changeStatus() {
-            const status = document.getElementById("status").value;
+    <table>
+        <thead>
+            <tr>
+                <th>Applicant</th>
+                <th>Position</th>
+                <th>Interview Status</th>
+            </tr>
+        </thead>
 
-            document.getElementById("result").textContent =
-                `Current Status: ${status}`;
-        }
-    </script>
+        <tbody id="applicantList"></tbody>
+    </table>
+</main>
+
+<script src="javascript-basics.js"></script>
+<script src="app.js"></script>
 
 </body>
 </html>
+
 
